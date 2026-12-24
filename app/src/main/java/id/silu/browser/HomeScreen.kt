@@ -1,3 +1,4 @@
+
 package id.silu.browser
 
 import android.content.Context
@@ -71,71 +72,184 @@ class HomeScreen(
 
         val column = ConstrainedColumn(context, dp(560)).apply { gravity = Gravity.CENTER_HORIZONTAL }
         val rising = ArrayList<View>()
-        fun add(view: View, params: LinearLayout.LayoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)) {
+
+        fun add(
+            view: View,
+            params: LinearLayout.LayoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+        ) {
             column.addView(view, params)
             rising.add(view)
         }
-        fun topMargin(value: Int, width: Int = ViewGroup.LayoutParams.WRAP_CONTENT, height: Int = ViewGroup.LayoutParams.WRAP_CONTENT) =
-            LinearLayout.LayoutParams(width, height).apply { topMargin = dp(value) }
+
+        fun topMargin(
+            value: Int,
+            width: Int = ViewGroup.LayoutParams.WRAP_CONTENT,
+            height: Int = ViewGroup.LayoutParams.WRAP_CONTENT
+        ) = LinearLayout.LayoutParams(width, height).apply {
+            topMargin = dp(value)
+        }
 
         add(title(p))
+
         if (secret) {
             add(badge(p), topMargin(10))
             add(lead(p), topMargin(18))
+
+            add(
+                card(
+                    p,
+                    "VIPCHEATS BROWSER won't save",
+                    listOf(
+                        "Your browsing history",
+                        "Cookies and site data",
+                        "Info you enter in forms"
+                    )
+                ),
+                topMargin(30, ViewGroup.LayoutParams.MATCH_PARENT)
+            )
+
+            add(
+                card(
+                    p,
+                    "Your activity might still be visible to",
+                    listOf(
+                        "Websites you visit",
+                        "Your employer or school",
+                        "Your internet service provider"
+                    )
+                ),
+                topMargin(12, ViewGroup.LayoutParams.MATCH_PARENT)
+            )
+
         } else {
             add(clock(p), topMargin(18))
             add(date(p), topMargin(4))
-        }
-        add(searchPill(p), topMargin(26, ViewGroup.LayoutParams.MATCH_PARENT, dp(54)))
-        if (secret) {
-            add(card(p, "SiLu won't save", listOf("Your browsing history", "Cookies and site data", "Info you enter in forms")), topMargin(30, ViewGroup.LayoutParams.MATCH_PARENT))
-            add(card(p, "Your activity might still be visible to", listOf("Websites you visit", "Your employer or school", "Your internet service provider")), topMargin(12, ViewGroup.LayoutParams.MATCH_PARENT))
-        } else {
-            tiles(p).forEachIndexed { index, row -> add(row, topMargin(if (index == 0) 38 else 22, ViewGroup.LayoutParams.MATCH_PARENT)) }
+
+            add(
+                searchPill(p),
+                topMargin(26, ViewGroup.LayoutParams.MATCH_PARENT, dp(54))
+            )
+
+            tiles(p).forEachIndexed { index, row ->
+                add(
+                    row,
+                    topMargin(
+                        if (index == 0) 38 else 22,
+                        ViewGroup.LayoutParams.MATCH_PARENT
+                    )
+                )
+            }
         }
 
         val page = FrameLayout(context).apply {
             setPadding(dp(20), dp(28), dp(20), dp(28))
-            addView(column, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER))
+            addView(
+                column,
+                FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    Gravity.CENTER
+                )
+            )
         }
-        addView(ScrollView(context).apply {
-            isFillViewport = true
-            isVerticalScrollBarEnabled = false
-            overScrollMode = OVER_SCROLL_NEVER
-            addView(page, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-        }, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+
+        addView(
+            ScrollView(context).apply {
+                isFillViewport = true
+                isVerticalScrollBarEnabled = false
+                overScrollMode = OVER_SCROLL_NEVER
+                addView(
+                    page,
+                    ViewGroup.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT
+                    )
+                )
+            },
+            FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        )
 
         rising.forEachIndexed { index, view ->
             view.alpha = 0f
             view.translationY = dp(14).toFloat()
-            view.animate().alpha(1f).translationY(0f).setStartDelay(30L * minOf(index, 12)).setDuration(520).setInterpolator(Motion.enter).start()
+            view.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setStartDelay(30L * minOf(index, 12))
+                .setDuration(520)
+                .setInterpolator(Motion.enter)
+                .start()
         }
     }
 
     private fun addWallpaper() {
         if (!hasWallpaper) return
+
         val layer: View = if (cfg.wallpaper == Wallpapers.IMAGE) {
             ImageView(context).apply {
                 scaleType = ImageView.ScaleType.CENTER_CROP
-                Wallpapers.loadImage(context, cfg.wallpaperVer) { bitmap -> bitmap?.let { setImageBitmap(it) } }
+                Wallpapers.loadImage(context, cfg.wallpaperVer) {
+                    bitmap -> bitmap?.let { setImageBitmap(it) }
+                }
             }
         } else {
-            View(context).apply { background = Wallpapers.preset(cfg.wallpaper) }
+            View(context).apply {
+                background = Wallpapers.preset(cfg.wallpaper)
+            }
         }
+
         layer.alpha = cfg.wallpaperOpacity / 100f
-        addView(layer, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
-        addView(View(context).apply {
-            setBackgroundColor(Color.BLACK)
-            alpha = cfg.wallpaperDim / 100f
-        }, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+
+        addView(
+            layer,
+            FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        )
+
+        addView(
+            View(context).apply {
+                setBackgroundColor(Color.BLACK)
+                alpha = cfg.wallpaperDim / 100f
+            },
+            FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        )
     }
 
     private fun title(p: Palette) = TextView(context).apply {
-        val text = SpannableStringBuilder("SiLuyla")
-        text.setSpan(TypefaceSpan("sans-serif-light"), 4, 7, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-        text.setSpan(ForegroundColorSpan(p.sub), 4, 7, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        val text = SpannableStringBuilder("VIPCHEATS")
+
+        text.setSpan(
+            TypefaceSpan("sans-serif-light"),
+            3,
+            9,
+            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+        )
+
+        text.setSpan(
+            ForegroundColorSpan(p.sub),
+            3,
+            9,
+            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+        )
+
         this.text = text
-        typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+
+        typeface = Typeface.create(
+            "sans-serif-medium",
+            Typeface.NORMAL
+        )
+
         textSize = 56f
         letterSpacing = -0.045f
         includeFontPadding = false
@@ -168,7 +282,10 @@ class HomeScreen(
     }
 
     private fun date(p: Palette) = TextClock(context).apply {
-        val pattern = DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEEMMMMd")
+        val pattern = DateFormat.getBestDateTimePattern(
+            Locale.getDefault(),
+            "EEEEMMMMd"
+        )
         format12Hour = pattern
         format24Hour = pattern
         textSize = 14f
@@ -184,49 +301,105 @@ class HomeScreen(
         contentDescription = "Search or type web address"
         setOnClickListener { onSearch() }
         pressable()
-        addView(ImageView(context).apply {
-            setImageResource(R.drawable.ic_search)
-            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-        }, LinearLayout.LayoutParams(dp(20), dp(20)))
-        addView(TextView(context).apply {
-            text = "Search or type web address"
-            textSize = 16f
-            maxLines = 1
-            ellipsize = TextUtils.TruncateAt.END
-            setTextColor(p.sub)
-        }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = dp(12) })
+
+        addView(
+            ImageView(context).apply {
+                setImageResource(R.drawable.ic_search)
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            },
+            LinearLayout.LayoutParams(dp(20), dp(20))
+        )
+
+        addView(
+            TextView(context).apply {
+                text = "Search or type web address"
+                textSize = 16f
+                maxLines = 1
+                ellipsize = TextUtils.TruncateAt.END
+                setTextColor(p.sub)
+            },
+            LinearLayout.LayoutParams(
+                0,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                1f
+            ).apply {
+                marginStart = dp(12)
+            }
+        )
     }
 
-    private fun card(p: Palette, heading: String, items: List<String>) = LinearLayout(context).apply {
+    private fun card(
+        p: Palette,
+        heading: String,
+        items: List<String>
+    ) = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
         setPadding(dp(20), dp(18), dp(20), dp(18))
         background = context.rounded(p.surface, 24, p.line, 1)
-        addView(TextView(context).apply {
-            text = heading
-            textSize = 15f
-            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
-            setTextColor(p.text)
-        })
+
+        addView(
+            TextView(context).apply {
+                text = heading
+                textSize = 15f
+                typeface = Typeface.create(
+                    "sans-serif-medium",
+                    Typeface.NORMAL
+                )
+                setTextColor(p.text)
+            }
+        )
+
         items.forEach { item ->
-            addView(TextView(context).apply {
-                text = "•  $item"
-                textSize = 14f
-                setLineSpacing(0f, 1.2f)
-                setTextColor(p.sub)
-            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(8) })
+            addView(
+                TextView(context).apply {
+                    text = "•  $item"
+                    textSize = 14f
+                    setLineSpacing(0f, 1.2f)
+                    setTextColor(p.sub)
+                },
+                LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply {
+                    topMargin = dp(8)
+                }
+            )
         }
     }
 
     private fun tiles(p: Palette): List<View> {
         val entries = Store.shortcuts.take(MAX_TILES)
         val cells = ArrayList<View>()
-        entries.forEach { cells.add(tile(p, it)) }
-        if (entries.size < MAX_TILES) cells.add(addTile(p))
+
+        entries.forEach {
+            cells.add(tile(p, it))
+        }
+
+        if (entries.size < MAX_TILES) {
+            cells.add(addTile(p))
+        }
+
         return cells.chunked(COLUMNS).map { chunk ->
             LinearLayout(context).apply {
                 orientation = LinearLayout.HORIZONTAL
-                chunk.forEach { addView(it, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)) }
-                repeat(COLUMNS - chunk.size) { addView(View(context), LinearLayout.LayoutParams(0, 1, 1f)) }
+
+                chunk.forEach {
+                    addView(
+                        it,
+                        LinearLayout.LayoutParams(
+                            0,
+                            ViewGroup.LayoutParams.WRAP_CONTENT,
+                            1f
+                        )
+                    )
+                }
+
+                repeat(COLUMNS - chunk.size) {
+                    addView(
+                        View(context),
+                        LinearLayout.LayoutParams(0, 1, 1f)
+                    )
+                }
             }
         }
     }
@@ -237,18 +410,37 @@ class HomeScreen(
             outlineProvider = ViewOutlineProvider.BACKGROUND
             clipToOutline = true
         }
-        icon.addView(letterAvatar(entry.title), FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER))
+
+        icon.addView(
+            letterAvatar(entry.title),
+            FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.CENTER
+            )
+        )
+
         Favicons.load(entry.url) { bitmap ->
             icon.removeAllViews()
-            icon.addView(ImageView(context).apply {
-                setImageBitmap(bitmap)
-                scaleType = ImageView.ScaleType.FIT_CENTER
-                background = context.rounded(p.surface, 8)
-                outlineProvider = ViewOutlineProvider.BACKGROUND
-                clipToOutline = true
-            }, FrameLayout.LayoutParams(dp(32), dp(32), Gravity.CENTER))
+
+            icon.addView(
+                ImageView(context).apply {
+                    setImageBitmap(bitmap)
+                    scaleType = ImageView.ScaleType.FIT_CENTER
+                    background = context.rounded(p.surface, 8)
+                    outlineProvider = ViewOutlineProvider.BACKGROUND
+                    clipToOutline = true
+                },
+                FrameLayout.LayoutParams(dp(32), dp(32), Gravity.CENTER)
+            )
         }
-        return tileFrame(p, icon, entry.title, { onOpen(entry.url) }) {
+
+        return tileFrame(
+            p,
+            icon,
+            entry.title,
+            { onOpen(entry.url) }
+        ) {
             MaterialAlertDialogBuilder(context)
                 .setTitle(entry.title)
                 .setItems(arrayOf("Edit", "Remove")) { _, which ->
@@ -268,20 +460,40 @@ class HomeScreen(
     }
 
     private fun addTile(p: Palette): View {
-        val icon = FrameLayout(context).apply { background = context.rounded(p.surface, 20, p.line, 1) }
-        icon.addView(ImageView(context).apply {
-            setImageResource(R.drawable.ic_plus)
-            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-        }, FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER))
-        return tileFrame(p, icon, "Add", {
-            context.shortcutDialog(null) { name, url ->
-                Store.addShortcut(name, url)
-                refresh()
+        val icon = FrameLayout(context).apply {
+            background = context.rounded(p.surface, 20, p.line, 1)
+        }
+
+        icon.addView(
+            ImageView(context).apply {
+                setImageResource(R.drawable.ic_plus)
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            },
+            FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER)
+        )
+
+        return tileFrame(
+            p,
+            icon,
+            "Add",
+            {
+                context.shortcutDialog(null) { name, url ->
+                    Store.addShortcut(name, url)
+                    refresh()
+                }
             }
-        }) { false }
+        ) {
+            false
+        }
     }
 
-    private fun tileFrame(p: Palette, icon: View, label: String, onClick: () -> Unit, onLongClick: () -> Boolean): View =
+    private fun tileFrame(
+        p: Palette,
+        icon: View,
+        label: String,
+        onClick: () -> Unit,
+        onLongClick: () -> Boolean
+    ): View =
         LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
@@ -290,25 +502,47 @@ class HomeScreen(
             setOnClickListener { onClick() }
             setOnLongClickListener { onLongClick() }
             pressable()
-            addView(icon, LinearLayout.LayoutParams(dp(60), dp(60)))
-            addView(TextView(context).apply {
-                text = label
-                textSize = 12f
-                maxLines = 1
-                gravity = Gravity.CENTER
-                ellipsize = TextUtils.TruncateAt.END
-                setTextColor(p.text)
-                alpha = .82f
-            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(8) })
+
+            addView(
+                icon,
+                LinearLayout.LayoutParams(dp(60), dp(60))
+            )
+
+            addView(
+                TextView(context).apply {
+                    text = label
+                    textSize = 12f
+                    maxLines = 1
+                    gravity = Gravity.CENTER
+                    ellipsize = TextUtils.TruncateAt.END
+                    setTextColor(p.text)
+                    alpha = .82f
+                },
+                LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply {
+                    topMargin = dp(8)
+                }
+            )
         }
 
     private fun letterAvatar(name: String) = TextView(context).apply {
         val label = name.ifEmpty { "?" }
         var hue = 0
-        for (ch in label) hue = (hue * 31 + ch.code) % 360
+
+        for (ch in label) {
+            hue = (hue * 31 + ch.code) % 360
+        }
+
         text = label.substring(0, 1).uppercase()
         textSize = 24f
-        typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+
+        typeface = Typeface.create(
+            "sans-serif-medium",
+            Typeface.NORMAL
+        )
+
         setTextColor(hsl(hue, .70f, .72f))
     }
 
