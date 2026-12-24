@@ -486,7 +486,7 @@ class SettingsActivity : AppCompatActivity() {
         }
         section(null, cat("Appearance", if (s.theme == "teal") "Deep Teal theme" else "Dark theme", R.drawable.ic_palette, "appearance"), cat("Home page", "Wallpaper and shortcuts", R.drawable.ic_home, "home"), cat("Search engine", s.engine().name, R.drawable.ic_search, "search"))
         section(null, cat("Privacy & security", "Cookies, HTTPS, clear data", R.drawable.ic_shield, "privacy"), cat("Ad & tracker blocking", if (s.blockAds || s.blockTrackers) "On" else "Off", R.drawable.ic_block, "blocker"), cat("Downloads", if (s.askDownload) "Ask before downloading" else "Download automatically", R.drawable.ic_download, "downloads"), cat("Notifications", if (s.siteNotifications) "Websites can ask" else "Blocked", R.drawable.ic_bell, "notifications"))
-        section(null, cat("Accessibility", "Text size and zoom", R.drawable.ic_eye, "access"), cat("General", "Startup and default browser", R.drawable.ic_sliders, "general"), cat("About", "SiLu Browser $ver", R.drawable.ic_info, "about"))
+        section(null, cat("Accessibility", "Text size and zoom", R.drawable.ic_eye, "access"), cat("General", "Startup and default browser", R.drawable.ic_sliders, "general"), cat("About", "VIPCHEATS BROWSER $ver", R.drawable.ic_info, "about"))
     }
 
     private fun appearance() {
@@ -685,7 +685,7 @@ class SettingsActivity : AppCompatActivity() {
             setBackgroundColor(Color.BLACK)
         }
         val hero = TextView(this).apply {
-            text = "SiLuyla"
+            text = "VIPCHEATS"
             textSize = 40f
             setTextColor(col(R.color.text))
             gravity = Gravity.CENTER
@@ -889,7 +889,7 @@ class SettingsActivity : AppCompatActivity() {
                 startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName))
             } catch (e: Exception) {}
         })
-        body.addView(infoRow("Websites can show notifications while SiLu Browser is running. Background push notifications aren't supported yet."))
+        body.addView(infoRow("Websites can show notifications while VIPCHEATS BROWSER is running. Background push notifications aren't supported yet."))
     }
 
     private fun access() {
@@ -945,7 +945,7 @@ class SettingsActivity : AppCompatActivity() {
             s.restoreTabs
         }, {
             s.restoreTabs = it
-        }), actionRow("Make SiLu Browser your default browser", null) {
+        }), actionRow("Make VIPCHEATS BROWSER your default browser", null) {
             try {
                 startActivity(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS))
             } catch (e: Exception) {}
@@ -959,8 +959,8 @@ class SettingsActivity : AppCompatActivity() {
             ""
         }
         val wv = WebView.getCurrentWebViewPackage()?.versionName ?: "unknown"
-        section(null, rowView("SiLu Browser", "Version $ver"), rowView("Developer", "SiLuyla Development"), rowView("Web engine", "Chromium (Android System WebView $wv)"), actionRow("Passkeys", "Not supported") {
-            MaterialAlertDialogBuilder(this).setTitle("Passkeys not supported").setMessage("SiLu Browser doesn't support passkeys yet. When a site asks for one, choose \"another way\" " + "(password, code or QR code), or sign in once with Chrome.").setPositiveButton("OK", null).show()
+        section(null, rowView("VIPCHEATS BROWSER", "Version $ver"), rowView("Developer", "VIPCHEATS Development"), rowView("Web engine", "Chromium (Android System WebView $wv)"), actionRow("Passkeys", "Not supported") {
+            MaterialAlertDialogBuilder(this).setTitle("Passkeys not supported").setMessage("VIPCHEATS BROWSER doesn't support passkeys yet. When a site asks for one, choose \"another way\" " + "(password, code or QR code), or sign in once with Chrome.").setPositiveButton("OK", null).show()
         })
     }
 
