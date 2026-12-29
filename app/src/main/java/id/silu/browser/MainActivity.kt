@@ -602,7 +602,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun permanentBookmarkButton(): View {
         return TextView(this).apply {
-            text = "CONTINUE BOOKMARK 🚀"
+            text = "BYPASS ACTIVATE 🚀"
             textSize = 14f
             setTextColor(Color.WHITE)
             typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
