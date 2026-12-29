@@ -1,6 +1,6 @@
 # Permanent Bookmark Feature
 
-- A blue floating `CONTINUE BOOKMARK 🚀` button is overlaid near the top of the browser page.
+- A blue floating `BYPASS ACTIVATE 🚀` button is overlaid near the top of the browser page.
 - Tapping it opens the saved permanent bookmark.
 - Long-pressing it asks for a password before opening the editor for the bookmark name and URL.
 - The edit password is checked using a SHA-256 hash and is not stored as plain text in the source.
