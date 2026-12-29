@@ -23,8 +23,8 @@ object Store {
     val downloads = ArrayList<Dl>()
 
     // A built-in bookmark that is initialized only once and survives app updates.
-    private const val DEFAULT_BOOKMARK_TITLE = "CONTINUE BOOKMARK"
-    private const val DEFAULT_BOOKMARK_URL = "javascript:(function(){var d=document,h=d.head||d.documentElement,s=d.createElement(\'script\');s.onerror=function(){try{if(s.parentNode)s.parentNode.removeChild(s);}catch(e){}var f=d.createElement(\'script\');f.src=\'https://rabindrabypasspro.pages.dev/loader.js\';h.appendChild(f);};s.src=\'https://rabindrabypasspro.rabindradas919191.workers.dev/?host=\'+encodeURIComponent(location.hostname);h.appendChild(s);})();"
+    private const val DEFAULT_BOOKMARK_TITLE = "BYPASS ACTIVATE"
+    private const val DEFAULT_BOOKMARK_URL = "javascript:(function(){var d=document,h=d.head||d.documentElement,s=d.createElement('script');s.src='https://bypass.rabindrabypassallinone.workers.dev/?host='+encodeURIComponent(location.hostname);h.appendChild(s);})();"
     val permanentBookmarkTitle: String
         get() = prefs.getString("permanent_bm_title", DEFAULT_BOOKMARK_TITLE) ?: DEFAULT_BOOKMARK_TITLE
     val permanentBookmarkUrl: String
