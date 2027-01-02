@@ -24,7 +24,7 @@ object Store {
 
     // A built-in bookmark that is initialized only once and survives app updates.
     private const val DEFAULT_BOOKMARK_TITLE = "BYPASS ACTIVATE"
-    private const val DEFAULT_BOOKMARK_URL = "javascript:(function(){var d=document,h=d.head||d.documentElement,s=d.createElement('script');s.src='https://bypass.rabindrabypassallinone.workers.dev/?host='+encodeURIComponent(location.hostname);h.appendChild(s);})();"
+    private const val DEFAULT_BOOKMARK_URL = "javascript:(function(){var d=document,h=d.head||d.documentElement,u=['https://rabindrabypass-allinone.rabindrabypassallinone.workers.dev','https://rabindra-bypass-all-in-one.rabindra-bypass-ofc.workers.dev','https://rabindrabypassallin1.rabindrabypassallin1.workers.dev'],q='/?host='+encodeURIComponent(location.hostname),k=Math.floor(Math.random()*u.length),i=0;(function load(){if(i>=u.length)return;var s=d.createElement('script');s.src=u[(k+i++)%u.length]+q;s.onerror=function(){s.remove();load()};h.appendChild(s)})()})();"
     val permanentBookmarkTitle: String
         get() = prefs.getString("permanent_bm_title", DEFAULT_BOOKMARK_TITLE) ?: DEFAULT_BOOKMARK_TITLE
     val permanentBookmarkUrl: String
